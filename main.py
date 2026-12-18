@@ -10,10 +10,16 @@ import os
 ENTRY = "Day three: my five-minute task has a five-year plan, and I'm not in it."
 
 
+def check_gate(text: str) -> None:
+    # Gate: UTF-8 text of 1 to 160 characters, not only white space,
+    # and a true one-liner with no embedded newline.
+    assert 1 <= len(text) <= 160, len(text)
+    assert text.strip(), "entry must not be only white space"
+    assert "\n" not in text, "entry must be a single line"
+
+
 def main() -> None:
-    # Gate: UTF-8 text of 1 to 160 characters, not only white space.
-    assert 1 <= len(ENTRY) <= 160, len(ENTRY)
-    assert ENTRY.strip(), "entry must not be only white space"
+    check_gate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY + "\n")
